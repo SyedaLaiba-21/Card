@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Birthday Made of Magic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --navy-950:#060b16;--navy-900:#0a1224;--navy-800:#101a33;--navy-700:#18254a;--navy-600:#22335f;
+ --gold:#d4af6a;--gold-light:#f0d89a;--gold-deep:#a8843d;
+ --steel:#8fa6cf;--ice:#dbe6fb;--ivory:#f7f2e7;--ink:#c9d3ea;
+ --line:rgba(212,175,106,.28);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#060b16}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden;
+ background:
+  radial-gradient(900px 500px at 12% -5%,rgba(63,98,181,.35),transparent 60%),
+  radial-gradient(800px 500px at 95% 105%,rgba(212,175,106,.16),transparent 60%),
+  linear-gradient(160deg,var(--navy-900),var(--navy-950) 60%,#04070f);
+ background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+ background-image:linear-gradient(rgba(143,166,207,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,166,207,.045) 1px,transparent 1px);
+ background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 80%)}
+h1,h2,h3{font-family:"Playfair Display",serif;color:#fff;letter-spacing:.01em}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.1;margin:14px 0;
+ background:linear-gradient(180deg,#fff 20%,var(--gold-light) 130%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h1 span{-webkit-text-fill-color:transparent}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0}
+h3{color:var(--gold-light)}
+p{line-height:1.8}
+.page{min-height:100svh;display:none;place-items:center;text-align:center;padding:45px 20px;position:relative;overflow:hidden}
+.page.active{display:grid;animation:fade .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.content{width:min(900px,100%);position:relative;z-index:2}
+.eyebrow{display:inline-block;text-transform:uppercase;letter-spacing:.24em;font-size:.72rem;font-weight:700;color:var(--gold);
+ padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(212,175,106,.06)}
+.btn{border:0;border-radius:12px;padding:14px 26px;margin:7px;background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+ color:#101a33;font:700 .95rem "DM Sans";letter-spacing:.02em;box-shadow:0 10px 26px rgba(212,175,106,.25),inset 0 1px 0 rgba(255,255,255,.5);cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(212,175,106,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.light{background:rgba(255,255,255,.04);color:var(--ice);border:1px solid rgba(143,166,207,.4);box-shadow:none}
+.btn.light:hover{background:rgba(143,166,207,.12);box-shadow:none}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.orb{position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none;background:#3d62b8;top:5%;left:-100px}
+.orb.b{background:var(--gold);opacity:.2;left:auto;right:-100px;top:auto;bottom:5%}
+.sparkles{font-size:2rem;letter-spacing:13px;animation:float 3s ease-in-out infinite;color:var(--gold-light);text-shadow:0 0 18px rgba(212,175,106,.5)}
+@keyframes float{50%{transform:translateY(-12px)}}
+.envelope{width:245px;height:165px;margin:30px auto;position:relative;cursor:pointer}
+.countbox{display:flex;justify-content:center;gap:12px;margin:28px}
+.number{background:linear-gradient(160deg,rgba(34,51,95,.7),rgba(10,18,36,.8));border:1px solid var(--line);border-radius:20px;padding:18px 34px;min-width:110px;
+ box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.number strong{display:block;font:700 3.4rem "Playfair Display";background:linear-gradient(180deg,var(--gold-light),var(--gold-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.number small{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--steel)}
+.card{position:relative;background:linear-gradient(160deg,rgba(24,37,74,.72),rgba(10,18,36,.82));border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,45px);
+ box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);max-width:850px;margin:auto}
+.card:before{content:"";position:absolute;left:50%;top:-1px;width:120px;height:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card h2{margin-top:18px}
+.type{min-height:100px;max-width:700px;margin:20px auto;font-size:1.12rem;color:var(--ice)}
+.hidden{display:none}
+.cake{font-size:110px;margin:12px;filter:drop-shadow(0 10px 25px rgba(212,175,106,.3))}
+.candles{font-size:27px;letter-spacing:8px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:28px auto}
+.photo{border:8px solid var(--ivory);border-bottom-width:34px;background:var(--navy-800);box-shadow:0 16px 34px rgba(0,0,0,.5);cursor:default;transition:.3s;transform:rotate(var(--r));padding:0;position:relative;border-radius:3px}
+.photo:hover{transform:rotate(0) scale(1.06);box-shadow:0 24px 48px rgba(0,0,0,.6),0 0 0 1px var(--gold);z-index:3}
+.photo img,.placeholder{width:100%;height:210px;object-fit:cover;object-position:center 45%;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy-700),var(--navy-800));color:var(--steel)}
+.caption{position:absolute;left:0;right:0;bottom:-31px;height:28px;font:italic .78rem/28px "Playfair Display";color:#4a4a55;background:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.letter{max-width:760px;margin:25px auto;background:linear-gradient(180deg,#fbf7ec,#f2ead8);border:1px solid #d9c698;border-top:4px solid var(--gold);border-radius:6px;padding:clamp(25px,5vw,55px);text-align:left;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.letter p{font:1.08rem/1.9 "Playfair Display";color:#2c3550}
+.letter strong{color:#14203f}
+.signature{font-style:italic;color:#8a6a2c!important;font-size:1.3rem!important}
+.giftrow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0}
+.gift{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:22px 14px}
+.gift button{font-size:58px;background:none;border:0;cursor:pointer;transition:.25s}
+.gift button:hover{transform:scale(1.15) rotate(-7deg)}
+.gift p{min-height:90px;font-size:.9rem}
+.gift-reveal{display:none;margin:12px auto 0;max-width:230px;background:#fff;border:7px solid var(--ivory);box-shadow:0 8px 24px rgba(0,0,0,.4);border-radius:12px;overflow:hidden}
+.gift-reveal.show{display:block;animation:fade .5s ease}
+.gift-reveal img{display:block;width:100%;height:auto}
+.gift-reveal small{display:block;padding:9px 6px;color:#2c3550;font:italic .95rem "Playfair Display"}
+.balloons{font-size:2.7rem;letter-spacing:12px;animation:float 3s infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.nav{position:fixed;z-index:10;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:rgba(10,18,36,.82);backdrop-filter:blur(12px);
+ border:1px solid var(--line);border-radius:16px;padding:7px 10px;box-shadow:0 12px 32px rgba(0,0,0,.55);max-width:96vw}
+.nav button{border:0;background:transparent;color:var(--ice);font-weight:700;padding:9px 12px;border-radius:12px;cursor:pointer}
+.nav button.btn{margin:0;color:#101a33;background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));padding:11px 22px;border-radius:12px}
+.nav button.current{background:var(--navy-700)}
+.swipe-hint{padding:8px 13px;color:var(--steel);font-size:.82rem;font-weight:600;white-space:nowrap}
+.sound{position:fixed;right:14px;top:14px;z-index:11;border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:rgba(10,18,36,.78);backdrop-filter:blur(8px);color:var(--gold-light);font:600 .82rem "DM Sans";cursor:pointer;transition:.2s}
+.sound:hover{background:rgba(24,37,74,.9)}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:30;pointer-events:none;animation:fall 3.3s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.roman-letter{font:1.08rem/1.9 "Playfair Display",serif;color:#2c3550;background:rgba(212,175,106,.14);border-left:4px solid var(--gold);border-radius:8px;padding:18px 20px;margin:24px 0}
+#answer h3{margin:10px 0}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.photo img,.placeholder{height:auto;aspect-ratio:1/1.1;object-fit:cover;object-position:center 25%}.gallery{gap:14px}.giftrow{grid-template-columns:1fr}.nav{gap:0}.nav button{padding:8px 9px;font-size:.8rem}.swipe-hint{font-size:.72rem}.number{min-width:90px;padding:14px 22px}.number strong{font-size:2.6rem}.page{padding-bottom:90px}.sparkles{letter-spacing:8px}}
+</style>
+</head>
+<body>
+<audio id="bgm" src="assets/birthday-instrumental.mp3" loop preload="auto"></audio>
+<div class="orb"></div><div class="orb b"></div>
+<button class="sound" id="soundBtn">♪ Sounds: On</button>
+
+<!-- PAGE 1: countdown lasts exactly 10 seconds -->
+<section class="page active" id="p0"><div class="content">
+ <div class="eyebrow">A little birthday surprise for my bestie</div><div class="sparkles">✧ ✦ ✧</div>
+ <h1>Your Birthday Magic<br>Begins In...</h1>
+ <div class="countbox"><div class="number"><strong id="timer">10</strong><small>Seconds</small></div></div>
+ <p>Get ready for a little surprise made just for you. 💗</p>
+ 
+</div></section>
+
+<!-- PAGE 3: birthday greeting -->
+<section class="page" id="p1"><div class="content">
+ <div class="sparkles">🎈 🦋 ✨ 💗 🦋 🎈</div><div class="eyebrow">Today, the universe celebrates you, Tahir</div>
+ <h1>HAPPY BIRTHDAY,<br><span id="recipient">TAHIR</span>! 🎂</h1>
+ <p class="type" id="typed"></p>
+</div></section>
+
+<!-- PAGE 4: yes/no -->
+<section class="page" id="p2"><div class="content card">
+ <div class="eyebrow">A tiny question</div><h2>Are You Ready for Your<br> Birthday Surprise? </h2>
+ <button class="btn" id="yes">YES! I CAN'T WAIT! 💖</button><button class="btn light" id="no">NO, NOT REALLY </button>
+ <div id="answer" aria-live="polite" style="min-height:90px;margin-top:15px"></div>
+</div></section>
+
+<!-- PAGE 5: candles -->
+<section class="page" id="p3"><div class="content card">
+ <div class="eyebrow">Make a wish</div><h2>Blow the Birthday Candles 🕯️</h2><p>Close your eyes, make a beautiful wish and tap the button to blow out the candles. <br>The wish should be of us staying together forever.</p>
+ <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div><div class="cake">🎂</div><p id="smoke" class="hidden">〰️ 〰️ 〰️ &nbsp; <span style="color:#b78eaa">The wishes are on their way...</span></p>
+ <button class="btn" id="blow">Blow Candles ✨</button><h3 id="wish" class="hidden">May All Your Beautiful Wishes Come True! ✨</h3>
+</div></section>
+
+<!-- PAGE 6: gallery -->
+<section class="page" id="p4"><div class="content">
+ <div class="eyebrow">A little photo collection for you, bestie</div><h2>All About You, Tahir 📸</h2><p>A collection of your pictures, because you deserve your own little spotlight. </p>
+ <div class="gallery" id="gallery"></div>
+</div></section>
+
+<!-- PAGE 7: letter -->
+<section class="page" id="p5"><div class="content">
+ <div class="eyebrow">A note from the heart</div><h2>Your Birthday Letter 💌</h2>
+ <article class="letter">
+ <p>To my bestie Tahir</p>
+ <p><strong>Happy Birthday! 🎂</strong> From the person who clearly made one of the best decisions by keeping you in their life. Today is all about you although, just for the record, I expect at least 364 days of the year to be about me. Fair deal, right? 😂</p>
+ <p>I could look at your pictures and still find something new to tease you about every single time. Another year older, and somehow you're still waiting for my free lessons on how to be smart and fabulous. 😂</p>
+ <p>And honestly, you're one of the very few people I'd choose to have by my side even during a disaster.</p>
+ <p>Here's a birthday reminder: getting older is guaranteed, becoming wiser is still under review. And after all these months, I'm <strong>still the prettiest and the smarter one</strong> yet somehow you haven't learned anything from me. I'm beginning to think you're not paying attention during my free lessons 🤦‍♀️😂</p>
+ <p>Jokes aside, thank you for being you. I hope this year brings you endless happiness, success in everything you work for, peace in your heart, good health and countless reasons to smile. May your dreams come closer, your worries become lighter and may life surprise you with beautiful things.</p>
+ <p class="roman-letter">English mei to bs yahi kehte hai: Happy Birthday, likin meri dua hai ke Allah ap ko zindagi ki har woh khushi ata kare jis ke ap haqdar ha.Ap ki jaiz khwahish poori ho, ap ko har qadam par kamyabi mile Or ap ka naseeb bhi khoobsurat ho. Allah ap ko sehat, sukoon, izzat, kamyabi or beshumaar khushiyan ata farmaye. Ameen. 💗</p>
+ <p>And one last thing: no matter how many birthdays pass, don't ever lose that smile, that slightly silly sense of humour or the ability to tolerate my constant reminders that I'm right. It's a full-time responsibility. 😌</p>
+ <p class="signature">Happy Birthday once again, Tahir ♡</p>
+ </article>
+</div></section>
+
+<!-- FINAL PAGE: finale -->
+<section class="page" id="p6"><div class="content">
+ <div class="balloons">🎈 🎈 🎈</div><div class="eyebrow">One last thing...</div><h1>Today Is All<br>About YOU! ❤️</h1>
+ <p>May your year sparkle with beautiful moments, kind people, wonderful adventures and dreams coming true.</p>
+ <div class="sparkles">✦ ✧ ✦ ✧ ✦</div>
+</div></section>
+
+<div class="nav" id="nav" style="display:none">
+ <button id="continueBtn" class="btn" type="button">Continue →</button>
+</div>
+
+<script>
+/* Birthday recipient and his personal photo collection */
+const SETTINGS={
+ name:"Tahir",
+ photos:[
+  {src:"assets/photo-01.png",caption:"Looking sharp in black, Tahir"},
+  {src:"assets/photo-02.png",caption:"Lakeside look, bestie"},
+  {src:"assets/photo-03.png",caption:"Effortlessly cool, as always"},
+  {src:"assets/photo-04.png",caption:"A classic look, Tahir"},
+  {src:"assets/photo-05.png",caption:"A beautiful view with you in it"},
+  {src:"assets/photo-06.png",caption:"That blue looks good on you"},
+  {src:"assets/photo-07.png",caption:"A little colour, a lot of charm"},
+  {src:"assets/photo-08.png",caption:"One of your cutest picture"},
+  {src:"assets/photo-09.png",caption:"A picture-perfect day"},
+  {src:"assets/photo-10.png",caption:"Another picture to admire, bestie"}
+ ]};
+let current=0, soundOn=true;
+const $=s=>document.querySelector(s);
+const pages=[...document.querySelectorAll(".page")];
+function go(n){current=Math.max(0,Math.min(6,n));pages.forEach((p,i)=>p.classList.toggle("active",i===current));$("#nav").style.display=(current===0||current===6)?"none":"flex";$("#continueBtn").style.display="inline-block";$("#continueBtn").textContent=current===5?"Final Surprise →":"Continue →";if(current===1)typeGreeting();if(current===6)confetti(150);window.scrollTo({top:0,behavior:"smooth"})};
+// $("#prev").onclick=()=>go(current-1);
+$("#continueBtn").onclick=()=>go(current+1);
+ document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&current<6)go(current+1);if(e.key==="ArrowLeft"&&current>1)go(current-1)});
+ $("#recipient").textContent=SETTINGS.name.toUpperCase();document.title=`Happy Birthday, ${SETTINGS.name}!`;
+let seconds=10;const timer=setInterval(()=>{seconds--;$("#timer").textContent=seconds;if(seconds<=0){clearInterval(timer);go(1)}},1000);
+function confetti(n=90){const colors=["#d4af6a","#f0d89a","#8fa6cf","#3d62b8","#fff"];for(let i=0;i<n;i++){let el=document.createElement("i");el.className="confetti";el.style.left=Math.random()*100+"vw";el.style.background=colors[i%colors.length];el.style.animationDelay=Math.random()*1.2+"s";document.body.append(el);setTimeout(()=>el.remove(),4800)}}
+function tone(freq=600){if(!soundOn)return;try{let c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.07,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.32);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.33);setTimeout(()=>c.close(),500)}catch(e){}}
+const bgm=$("#bgm");bgm.volume=.5;
+function startMusic(){if(soundOn&&bgm.paused)bgm.play().catch(e=>console.log("Music blocked or missing:",e))}
+startMusic();
+window.addEventListener("load",startMusic);
+bgm.addEventListener("canplay",startMusic,{once:true});
+const unlock=()=>{startMusic();if(!bgm.paused)["pointerdown","click","keydown","touchstart","touchend","wheel"].forEach(ev=>document.removeEventListener(ev,unlock))};
+["pointerdown","click","keydown","touchstart","touchend","wheel"].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+$("#soundBtn").onclick=()=>{soundOn=!soundOn;$("#soundBtn").textContent=soundOn?"♪ Sounds: On":"♪ Sounds: Off";if(soundOn)bgm.play().catch(()=>{});else bgm.pause()};
+let typed=false;function typeGreeting(){if(typed)return;typed=true;const msg=`Happy birthday, ${SETTINGS.name}! May your day be as lovely as your heart. You deserve laughter that never ends, dreams that take flight and love in every little moment.`;let i=0;const el=$("#typed");const t=setInterval(()=>{el.textContent+=msg[i++]||"";if(i>=msg.length)clearInterval(t)},35)}
+$("#yes").onclick=()=>{$("#answer").innerHTML="<div style='font-size:62px'></div><h3>Your surprise is a heart full of love!</h3><p>You are appreciated more than words can say. Today is your day—enjoy every magical second!</p>";confetti(100);tone(760)};
+$("#no").onclick=()=>{$("#answer").innerHTML="<h3>Ohh plzz don't do this😜</h3><p>Your curiosity is going to win! Here's a tiny clue: the best surprise is knowing how loved you are. Try YES when you're ready. 💗</p>";tone(430)};
+$("#blow").onclick=()=>{$("#candles").textContent="";$("#smoke").classList.remove("hidden");$("#wish").classList.remove("hidden");$("#blow").textContent="Wish sent into the universe! ✨";$("#blow").disabled=true;confetti(120);tone(880)};
+const gallery=$("#gallery");SETTINGS.photos.forEach((p,i)=>{let fig=document.createElement("div");fig.className="photo";fig.style.setProperty("--r",[-2,2,-1,1.5,-2.5,2.2,1,-1.5][i%8]+"deg");if(p.src){let img=document.createElement("img");img.src=p.src;img.alt=p.caption;fig.append(img)}else{let ph=document.createElement("div");ph.className="placeholder";ph.innerHTML=`<span>📷<br><small>Add photo ${i+1}</small></span>`;fig.append(ph)}let cap=document.createElement("div");cap.className="caption";cap.textContent=p.caption;fig.append(cap);gallery.append(fig)});
+</script>
+</body></html>
